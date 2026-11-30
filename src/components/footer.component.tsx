@@ -27,7 +27,7 @@ const columns = [
     links: [
       { label: "Mission & History", href: "/about-us#mission" },
       { label: "Our Pillars", href: "/about-us#affiliation" },
-      { label: "Constitution (PDF)", href: "/about-us#constitution" },
+      { label: "Constitution (PDF)", href: "/home-pg-assets/rushpe-constitution.pdf", newTab: true },
     ],
   },
   {
@@ -59,6 +59,8 @@ export default function FooterBar() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
+                      target={l.newTab ? "_blank" : undefined}
+                      rel={l.newTab ? "noopener noreferrer" : undefined}
                       className="rounded text-slate-600 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-scarlet"
                     >
                       {l.label}

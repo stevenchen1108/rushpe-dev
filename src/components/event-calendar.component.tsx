@@ -11,6 +11,7 @@ import {
   isSameDay,
   isSameMonth,
   set,
+  subMonths,
   format,
 } from "date-fns";
 import { useState, useEffect, useMemo, MouseEvent } from "react";
@@ -284,8 +285,6 @@ function buildCalendarWithEvents(forDate: Date, events: EventItem[]): DayCell[] 
 
   events.forEach((event) => {
     const eventDate = new Date(event.startISO);
-    if (!isSameMonth(eventDate, forDate)) return;
-
     const cell = grid.find((day) => isSameDay(day.date, eventDate));
     cell?.events.push(event);
   });
@@ -304,6 +303,8 @@ export default function Events() {
   );
 
   const initialGrid = useMemo(() => buildMonthGrid(today), [today]);
+  const earliestMonth = useMemo(() => subMonths(startOfMonth(today), 8), [today]);
+  const latestMonth = useMemo(() => addMonths(startOfMonth(today), 6), [today]);
 
   const [visibleMonth, setVisibleMonth] = useState(() => startOfMonth(today));
   const [allEvents, setAllEvents] = useState<EventItem[]>([]);
@@ -446,36 +447,57 @@ export default function Events() {
         "AIzaSyBCIOf5yqU8ThEm-h95QvynRXrM4H7wnUs";
 
       try {
-        const res = await fetch(
-          `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?key=${apiKey}&supportsAttachments=true&singleEvents=true&orderBy=startTime`,
-          { headers: { "Content-Type": "application/json" } },
-        );
-        const data: { items?: GCalItem[] } = await res.json();
-
         const events: EventItem[] = [];
+        let pageToken: string | undefined;
 
-        (data.items ?? []).forEach((item) => {
-          const startISO = toISO(item.start);
-          const endISO = toISO(item.end);
-          const { clean, tokens } = extractTokens(item.description ?? "");
-          const stableKey = `${item.summary ?? ""}|${startISO}`;
-          const pastel = tokens.color ?? pickPastelKey(stableKey);
-
-          events.push({
-            summary: item.summary ?? "Untitled Event",
-            description: clean,
-            startISO,
-            endISO,
-            attachments: Array.isArray(item.attachments)
-              ? item.attachments.map((a) => a.fileId)
-              : [],
-            location: item.location,
-            color: pastel,
-            rsvp: tokens.rsvp,
-            image: tokens.image,
-            text: tokens.text,
+        do {
+          const params = new URLSearchParams({
+            key: apiKey,
+            supportsAttachments: "true",
+            singleEvents: "true",
+            orderBy: "startTime",
+            timeMin: earliestMonth.toISOString(),
+            timeMax: addMonths(latestMonth, 1).toISOString(),
+            maxResults: "2500",
           });
-        });
+          if (pageToken) params.set("pageToken", pageToken);
+
+          const res = await fetch(
+            `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?${params.toString()}`,
+            { headers: { "Content-Type": "application/json" } },
+          );
+          if (!res.ok) {
+            throw new Error(`Google Calendar request failed (${res.status})`);
+          }
+
+          const data: { items?: GCalItem[]; nextPageToken?: string } =
+            await res.json();
+
+          (data.items ?? []).forEach((item) => {
+            const startISO = toISO(item.start);
+            const endISO = toISO(item.end);
+            const { clean, tokens } = extractTokens(item.description ?? "");
+            const stableKey = `${item.summary ?? ""}|${startISO}`;
+            const pastel = tokens.color ?? pickPastelKey(stableKey);
+
+            events.push({
+              summary: item.summary ?? "Untitled Event",
+              description: clean,
+              startISO,
+              endISO,
+              attachments: Array.isArray(item.attachments)
+                ? item.attachments.map((a) => a.fileId)
+                : [],
+              location: item.location,
+              color: pastel,
+              rsvp: tokens.rsvp,
+              image: tokens.image,
+              text: tokens.text,
+            });
+          });
+
+          pageToken = data.nextPageToken;
+        } while (pageToken);
 
         setAllEvents(events);
       } catch (e) {
@@ -498,12 +520,18 @@ export default function Events() {
   }, [modalOpen]);
 
   const onDayClick = (cell: DayCell) => {
+    if (!isSameMonth(cell.date, visibleMonth)) return;
     setDaySelected(cell);
     if (!cell.events.length) setModalOpen(false);
   };
 
   const changeMonth = (amount: number) => {
-    setVisibleMonth((current) => addMonths(current, amount));
+    setVisibleMonth((current) => {
+      const nextMonth = addMonths(current, amount);
+      if (nextMonth < earliestMonth) return earliestMonth;
+      if (nextMonth > latestMonth) return latestMonth;
+      return nextMonth;
+    });
     setDaySelected((current) => ({ ...current, selected: false }));
     setModalOpen(false);
   };
@@ -523,6 +551,7 @@ export default function Events() {
             type="button"
             className="cal-month-nav"
             onClick={() => changeMonth(-1)}
+            disabled={visibleMonth.getTime() <= earliestMonth.getTime()}
             aria-label="Show previous month"
           >
             &#8592;
@@ -532,6 +561,7 @@ export default function Events() {
             type="button"
             className="cal-month-nav"
             onClick={() => changeMonth(1)}
+            disabled={visibleMonth.getTime() >= latestMonth.getTime()}
             aria-label="Show next month"
           >
             &#8594;
@@ -723,20 +753,39 @@ export default function Events() {
               <div className="event-stack">
                 {cell.events.map((ev) => (
                   <div key={`${ev.startISO}-${ev.summary}`}>
-                    <div
-                      className="event-bar sm:hidden"
+                    <button
+                      className="event-pill event-pill--mobile sm:hidden"
                       style={
                         ev.color ? { backgroundColor: ev.color } : undefined
                       }
-                      aria-hidden
-                    />
+                      onClick={
+                        isDim ? undefined : (e) => onEventClick(ev, e)
+                      }
+                      disabled={isDim}
+                      aria-label={
+                        isDim
+                          ? `${ev.summary} (event in adjacent month)`
+                          : ev.summary
+                      }
+                      title={ev.summary}
+                    >
+                      {ev.summary}
+                    </button>
                     <button
                       className="event-pill hidden sm:block"
                       style={{
                         backgroundColor: ev.color,
                         color: "#000",
                       }}
-                      onClick={(e) => onEventClick(ev, e)}
+                      onClick={
+                        isDim ? undefined : (e) => onEventClick(ev, e)
+                      }
+                      disabled={isDim}
+                      aria-label={
+                        isDim
+                          ? `${ev.summary} (event in adjacent month)`
+                          : ev.summary
+                      }
                       title={ev.summary}
                     >
                       {ev.summary}

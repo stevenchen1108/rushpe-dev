@@ -12,7 +12,8 @@
   .cal-month  { @apply text-3xl tracking-widest font-extrabold text-black; }
   .cal-month-nav {
     @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-xl leading-none text-black
-           transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300;
+           transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300;
   }
   .cal-subscribe{
     @apply inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-white bg-sky-600
@@ -66,6 +67,20 @@
   .cal-social-icon{ @apply h-5 w-5 object-contain; }
   .cal-social-label{ @apply truncate; }
 
+  /* Keep the calendar header aligned with the shell on narrow screens. */
+  @media (max-width: 639px) {
+    .cal-header {
+      @apply items-start justify-start flex-wrap;
+    }
+    .cal-month-controls {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .cal-subscribe {
+      flex: 0 1 auto;
+    }
+  }
+
   /* ---------- Week labels ---------- */
   .cal-weeklabels { @apply grid grid-cols-7 text-center text-xs text-black pb-2; }
 
@@ -84,6 +99,9 @@
   .event-pill{
     @apply w-full text-left text-[12px] leading-tight rounded-md px-2 py-1 hover:brightness-95 transition;
     box-shadow: 0 1px 0 rgba(2,6,23,.08);
+  }
+  .event-pill--mobile{
+    @apply block truncate px-1 py-0.5 text-[10px] leading-tight;
   }
 
   /* ---------- Modal ---------- */
