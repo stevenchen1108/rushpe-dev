@@ -24,6 +24,7 @@ import {
 --------------------------------------------- */
 const SCARLET = "#cc0033";
 const GOOGLE_FORM_URL = "https://YOUR_GOOGLE_FORM_URL"; // TODO: replace
+const PROGRAM_GUIDELINES_URL = "/shadow-program/shadow-program-guidline.pdf";
 const SPONSOR_EMAIL = "community@rushpe.org";
 const SPONSOR_MAILTO =
   `mailto:${SPONSOR_EMAIL}` +
@@ -55,9 +56,9 @@ function useFade(delay = 0) {
 const HERO = { image: "/shadow-program/shadow-program-10.jpg" };
 
 const SHADOW_POINTS: string[] = [
-  "3-day high school outreach event for NJ juniors & seniors",
-  "Exposure to Rutgers’ engineering disciplines and labs",
-  "30–40 participants annually",
+  "3-day high school outreach event for NJ Juniors & Seniors",
+  "Exposure to Rutgers Engineering disciplines and labs",
+  "100–140 participants annually",
   "LinkedIn headshots, scholarship lists, and college resources",
   "Club fair showcasing majors and orgs",
   "Focus on minority and disadvantaged students",
@@ -153,10 +154,12 @@ function CTAButton({
   href,
   children,
   variant = "primary",
+  newTab = false,
 }: {
   href: string;
   children: React.ReactNode;
   variant?: "primary" | "secondary" | "ghost";
+  newTab?: boolean;
 }) {
   const base =
     "inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
@@ -167,7 +170,12 @@ function CTAButton({
         ? "bg-white text-neutral-900 ring-1 ring-black/10 hover:bg-neutral-50 focus-visible:ring-[#cc0033]"
         : "text-neutral-900 hover:bg-white/60";
   return (
-    <Link href={href} className={`${base} ${styles}`}>
+    <Link
+      href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
+      className={`${base} ${styles}`}
+    >
       {children} <ChevronRight className="h-4 w-4" />
     </Link>
   );
@@ -213,6 +221,9 @@ function HeroSplit() {
         <div>
           <Eyebrow>RU SHPE Outreach</Eyebrow>
           <h1 className="mt-2 text-[clamp(2.2rem,5.5vw,4.2rem)] font-extrabold leading-[1.05] text-slate-900">
+            <span className="shpetinas-font font-normal text-[#cc0033]">
+              SHADOW PROGRAM:
+            </span>{" "}
             Inspiring the Next <br className="hidden md:block" />
             Generation of Engineers
           </h1>
@@ -237,6 +248,13 @@ function HeroSplit() {
             <CTAButton href="#overview" variant="secondary">
               Join the Program
             </CTAButton>
+            <CTAButton
+              href={PROGRAM_GUIDELINES_URL}
+              variant="secondary"
+              newTab
+            >
+              Program Guidlines
+            </CTAButton>
           </div>
 
           {/* Unified chips row */}
@@ -260,7 +278,7 @@ function HeroSplit() {
               title="3-Day Event"
               subtitle="Immersive campus experience"
             />
-            <MetaChip title="30–40 Students" subtitle="NJ juniors & seniors" />
+            <MetaChip title="100–140 Students" subtitle="NJ juniors & seniors" />
             <MetaChip
               title="Free for Attendees"
               subtitle="Resources & headshots"
@@ -374,7 +392,7 @@ function Partnering() {
     {
       title: "Social media features",
       desc: "Mentions across our channels and recap reels that amplify your brand’s commitment to equity in STEM.",
-      img: "/shadow-program/shadow-company-1.jpg",
+      img: "/shadow-program/shadow-company-1.jpg?v=2",
     },
     {
       title: "Logo placement",

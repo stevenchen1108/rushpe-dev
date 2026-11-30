@@ -20,8 +20,7 @@ import {
 /* -------------------------------------------------------------------------- */
 
 // Working Constitution PDF
-const CONSTITUTION_URL =
-  "https://86a86efc-320b-46b2-94e8-dd1980d85076.filesusr.com/ugd/65eba6_e140d782f90b4d95b50de77266162ca7.pdf";
+const CONSTITUTION_URL = "/home-pg-assets/rushpe-constitution.pdf";
 
 // IMAGE HERO (right) of title
 import heroRightImg from "@/../public/shadow-program/shadow-program-10.jpg";

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Users, GraduationCap, Sparkles, X, Download } from 'lucide-react';
 
-const MAIL_TO = 'mailto:community@rushpe.org';
+const MAIL_TO = 'mailto:shpetinas@rushpe.org';
 const APPLY_URL = 'https://YOUR_GOOGLE_FORM_URL';
 
 /* --------- Assets --------- */
@@ -204,10 +204,10 @@ export default function ShpetinasPage() {
       <section className="bg-rose-50">
         <div className="mx-auto max-w-6xl px-5 py-12">
           <h2 className={sectionTitle}>Moments & Community</h2>
-          <p className="mt-3 max-w-3xl text-[17px] leading-7 text-neutral-700">
+        {/*  <p className="mt-3 max-w-3xl text-[17px] leading-7 text-neutral-700">
             Tap any photo to open it larger and download.
-          </p>
-
+          </p> 
+        */}
           <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {COLLAGE.map((img, i) => (
               <li key={i} className="list-none">

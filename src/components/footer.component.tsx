@@ -34,7 +34,7 @@ const columns = [
 const aboutLinks = [
   { label: "Mission & History", href: "/about-us#mission" },
   { label: "Our Pillars", href: "/about-us#affiliation" },
-  { label: "Constitution (PDF)", href: "/about-us#constitution" },
+  { label: "Constitution (PDF)", href: "/home-pg-assets/rushpe-constitution.pdf" },
 ];
 
 const connectLinks = [

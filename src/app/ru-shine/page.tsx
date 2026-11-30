@@ -37,7 +37,7 @@ export default function RuShineHubPage() {
                          bg-[linear-gradient(90deg,#7f1d1d_0%,#991b1b_30%,#b91c1c_60%,#dc2626_100%)]
                          bg-clip-text text-transparent"
             >
-              Rutger SHPE Alumni ShowCase
+              Rutgers SHPE Alumni ShowCase
             </motion.h1>
             <motion.p
               variants={fadeUp}

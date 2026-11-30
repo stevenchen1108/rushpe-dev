@@ -22,9 +22,21 @@ import ruMeetLogo from "@/../public/she-swe-meet/ru-meet-logo.jpg";
 import ruSweLogo from "@/../public/she-swe-meet/ru-swe-logo.jpg";
 
 const ORGANIZERS: Organizer[] = [
-  { name: "Rutgers SHE (SHPE)", href: "https://www.rushpe.org/", logo: ruShpeLogo, cta: "About Rutgers SHE" },
+  {
+    name: "Rutgers SHE (SHPE)",
+    href: "https://www.rushpe.org/",
+    logo: ruShpeLogo,
+    cta: "About Rutgers SHE",
+    logoSize: "large",
+  },
   { name: "Rutgers SWE", href: "https://swe.rutgers.edu/", logo: ruSweLogo, cta: "About Rutgers SWE" },
-  { name: "Rutgers MEET", href: "https://rutgers.campuslabs.com/engage/organization/MEET", logo: ruMeetLogo, cta: "About Rutgers MEET" },
+  {
+    name: "Rutgers MEET",
+    href: "https://rutgers.campuslabs.com/engage/organization/MEET",
+    logo: ruMeetLogo,
+    cta: "About Rutgers MEET",
+    logoSize: "large",
+  },
 ];
 
 /* -------------------------------- Icons -------------------------------- */
@@ -144,21 +156,21 @@ function CompanyGrid({ items }: { items: Company[] }) {
   );
 }
 
-function OrgCard({ name, logo, href, cta }: Organizer) {
+function OrgCard({ name, logo, href, cta, logoSize = "default" }: Organizer) {
+  const isLargeLogo = logoSize === "large";
+
   return (
     <div
       data-reveal
       className="reveal group relative rounded-3xl bg-white border border-white/60 shadow-[0_10px_30px_rgba(2,6,23,.08)] transition-all duration-300 hover:shadow-[0_20px_50px_rgba(2,6,23,.14)] hover:-translate-y-1"
     >
       <div className="p-8 sm:p-10 flex flex-col items-center text-center gap-6">
-        {/* A shared height keeps the crests aligned; the wide SWE mark can use the full width. */}
-        <div className="relative h-60 w-full">
+        <div className={`relative w-full flex items-center justify-center ${isLargeLogo ? "h-52 sm:h-56" : "h-44"}`}>
           <Image
             src={logo}
             alt={`${name} logo`}
-            fill
-            className="object-contain"
-            sizes="(max-width: 639px) calc(100vw - 96px), (max-width: 1023px) 320px, 340px"
+            className={`${isLargeLogo ? "h-52 w-52 sm:h-56 sm:w-56" : "max-h-44 w-auto"} object-contain drop-shadow-sm`}
+            sizes="(max-width:640px) 80vw, 320px"
           />
         </div>
         <a
@@ -242,7 +254,7 @@ export default function Corporate() {
               </p>
               <div data-reveal className="reveal mt-6 flex flex-wrap items-center lg:justify-start justify-center gap-2">
                 <span className="chip">41st Annual</span>
-                <span className="chip">October 6, 2026</span>
+                <span className="chip">October 5, 2026</span>
                 <span className="chip">10AM – 2PM</span>
                 <span className="chip">50+ Companies</span>
                 <span className="chip">Internship Opportunities</span>

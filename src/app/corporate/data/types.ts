@@ -24,4 +24,5 @@ export type Organizer = {
   href: string;
   logo: any;
   cta: string;
+  logoSize?: "default" | "large";
 };

@@ -5,7 +5,7 @@ import communityHeadshot2026 from '@/../public/executive-board-24_25/leslie-buna
 import webmasterHeadshot2026 from '@/../public/executive-board-24_25/ricardo-barahona.jpg';
 import academicHeadshot2026 from '@/../public/executive-board-24_25/daniel-morantes-villanueva.jpg';
 import fundraisingHeadshot2026 from '@/../public/executive-board-24_25/joshua-elgalwy.jpg';
-import activitiesHeadshot2026 from '@/../public/executive-board-24_25/joshua-arias.jpg';
+import activitiesHeadshot2026 from '@/../public/executive-board-24_25/maab-iqbal.jpg';
 import publicityHeadshot2026 from '@/../public/executive-board-24_25/valentina-gonzalez.jpg';
 import secretaryHeadshot2026 from '@/../public/executive-board-24_25/isa-lanman.jpg';
 import internalVpHeadshot2026 from '@/../public/executive-board-24_25/rodrigo-marquez.jpg';
@@ -15,6 +15,8 @@ import externalVpHeadshot2026 from '@/../public/executive-board-24_25/juan-jose-
 import collegiateHeadshot2026 from '@/../public/executive-board-24_25/ahmed-ouardbane.jpg';
 import historianHeadshot2026 from '@/../public/executive-board-24_25/natalie-mercado.jpg';
 import outreachHeadshot2026 from '@/../public/executive-board-24_25/mariana-wharff.jpg';
+import Intern1Headshot2026 from '@/../public/executive-board-24_25/melanie-molina.jpg';
+import Intern2Headshot2026 from '@/../public/executive-board-24_25/allyson-jimenez.jpg';
 
 // Edit each member here. `major` appears on the front of the card and `desc`
 // appears after the card is flipped. Use `photoPosition` and `photoScale` only
@@ -68,7 +70,7 @@ export const eBoardData2026_2027 = [
         headshot: treasurerHeadshot2026,
         email: 'treasurer@rushpe.org',
         linkedin: 'https://www.linkedin.com/in/seiry-gonzalez/',
-        desc: "I am a senior studying Mathematics.",
+        desc: "Hi everyone! My name is Seiry Gonzalez, and I am a fourth-year, first-generation student majoring in Mathematics. I am proud to be this year's Treasurer of this amazing organization, the Society of Hispanic Engineers. A little bit of my background, I am the oldest daughter in my family and I am proud to say soy Mexicana! I love listening to K-pop and enjoy hanging out with my friends. I've been a part of S.H.E. since my Spring semester of Freshman year and I'm happy to call this organization my familia. My goal as Treasurer is to ensure that our chapter stays financially strong, transparent, and well-funded so we can continue providing our members with the resources, opportunities, and professional development they deserve. Beyond managing the numbers, I want to use this role to support our community in the same way my familia has supported me, helping open doors for every Latino student in STEM.",
         index: 4
     }, {
         position: 'Public Relations',
@@ -90,13 +92,14 @@ export const eBoardData2026_2027 = [
         index: 6
     }, {
         position: 'Activities Chair',
-        name: 'Joshua Arias',
-        major: 'Mechanical Engineering',
-        photoPosition: '50% 38%',
+        name: 'Maab Iqbal',
+        major: 'Business Management',
+        photoPosition: '45% 20%',
+        photoScale: 1.4,
         headshot: activitiesHeadshot2026,
         email: 'activities@rushpe.org',
-        linkedin: 'https://www.linkedin.com/in/joshua-arias-j/',
-        desc: "My name is Joshua Arias, a sophomore majoring in Mechanical Engineering. As this year’s Activities Chair, I’m excited to show full commitment to this amazing organization. In my free time, I like to play soccer, enjoy the outdoors, and hang out with family and friends.",
+        linkedin: 'https://www.linkedin.com/in/maab-iqbal/',
+        desc: "Heyy! I'm Maab, a first generation student studying Business Management and a licensed cosmetologist (yes, I can do your hair too). A fun fact about me is that I'm a HUGE Jersey City girl at heart, and I'll find a way to bring it up in almost any conversation. In my free time I love reconnecting with nature and exploring new places! As your Activities Chair, I can't wait to bring new ideas to life, create unforgettable memories, and turn unfamiliar faces into friendships!",
         index: 7
     }, {
         position: 'Community Service',
@@ -126,7 +129,7 @@ export const eBoardData2026_2027 = [
         email: 'webmaster@rushpe.org',
         linkedin: "https://www.linkedin.com/in/ricardoebarahona/",
         desc: "Hey all, I’m Ricardo B. I am half Puerto Rican and half Salvadoran, and a junior studying Electrical Engineering. I live near the shore, and I love to play video games in my free time. Most of the time you’ll catch me at the PRCC or the Rutgers gym, but if you see me on campus, please say Hi!",
-        index: 9
+        index: 10
     }, {
         position: 'Outreach Chair',
         name: 'Mariana U. Wharff',
@@ -135,7 +138,7 @@ export const eBoardData2026_2027 = [
         email: 'outreach@rushpe.org',
         linkedin: "https://www.linkedin.com/in/mariana-uribe-wharff-aba08b384",
         desc: "I am a second-year student at Rutgers University, majoring in Industrial & Systems Engineering. I’m a proud Colombian and SHE member who enjoys connecting with and inspiring other students pursuing careers in STEM. Outside of academics, I love playing the piano, staying active at the gym, and continuously challenging myself to grow both personally and professionally.",
-        index: 10
+        index: 11
     }, {
         position: 'Collegiate Chair',
         name: 'Ahmed Ouardbane',
@@ -144,7 +147,7 @@ export const eBoardData2026_2027 = [
         email: 'collegiate@rushpe.org',
         linkedin: "https://www.linkedin.com/in/ahmed-ouardbane-22853231b/",
         desc: "I am a junior studying Electrical Engineering and a certificate in Packaging Engineering, and I am excited to be this year's Collegiate Chair. I am half Peruvian and Moroccan. In my free time like to hang out with friends, drive around, shop for clothes and tech, and help others in any way I can.",
-        index: 11
+        index: 12
     }, {
         position: 'Fundraising Chair',
         name: 'Joshua Elgalwy',
@@ -155,17 +158,43 @@ export const eBoardData2026_2027 = [
         email: 'fundraising@rushpe.org',
         linkedin: 'https://www.linkedin.com/in/joshuaelgawly',
         desc: "I’m a junior studying Mechanical Engineering at Rutgers University and am of Puerto Rican and Egyptian descent. In the summer, I enjoy playing soccer and relaxing at the beach, while in the winter, I love spending time on the slopes and participating in snow sports. I also enjoy spending time with friends and family and building connections with new people at SHE. I am passionate about creating opportunities that support our members’ professional development and help strengthen our chapter.",
-        index: 12
+        index: 13
     }, {
         position: 'Historian',
         name: 'Natalie Mercado',
         major: 'Industrial & Systems Engineering',
+        photoPosition: '55% 90%',
+        photoScale: 1.35,
         headshot: historianHeadshot2026,
         email: 'historian@rushpe.org',
         linkedin: 'https://www.linkedin.com/in/natalie-mercado-142b2b331/',
         desc: "Hi! I'm Natalie Mercado, a third year in Industrial Engineering and finishing up a Packaging Certificate. I am proud to be both Ecuadorian and Puerto Rican, and am looking forward to serving as your Historian this year. I enjoy watching the WNBA and shows like Star Wars the Clone Wars. Some hobbies include playing sports, woodcarving, and making robots for Combat Robotics at Rutgers. If you see me around don't be afraid to say hi :)",
-        index: 13
+        index: 14
     },
+    {
+        position: 'Intern',
+        name: 'Melanie Molina',
+        major: 'Computer Engineering',
+        photoScale: 1.1,
+        headshot: Intern1Headshot2026,
+        email: 'mam1335@scarletmail.rutgers.edu',
+        linkedin: 'https://www.linkedin.com/in/melanie-molina-28w/',
+        desc: "Buenas, I'm Melanie! I'm a proud Ecuadorian studying Computer Engineering with big software engineering dreams. I found SHE as a high school senior through SHADOW and never left. As IVP Intern, I'm excited to keep improving the internship tracker I built and make everyone feel at home. Fun fact: I've taught swimming for over eight years, so just keep swimming 🏊‍♀️",
+        index: 15
+    },
+    {
+        position: 'Intern',
+        name: 'Allyson Jimenez',
+        major: 'Electrical Engineering',
+        photoScale: 1,
+        photoPosition: '50% 40%',
+        headshot: Intern2Headshot2026,
+        email: 'amj253@scarletmail.rutgers.edu',
+        linkedin: 'https://www.linkedin.com/in/allyson-jimenez/',
+        desc: "I am a sophmore in ECE.",
+        index: 16
+    }
+    
 ];
 
 // Executive Board 2024-2025 Imports

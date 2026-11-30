@@ -14,7 +14,7 @@ import asImage from "@/../public/home-pg-assets/optimized/widgets/academic-suppo
 import isImage from "@/../public/home-pg-assets/optimized/widgets/internship-scholarship.jpg";
 import prImage from "@/../public/home-pg-assets/optimized/widgets/professionalism.jpg";
 import neImage from "@/../public/home-pg-assets/optimized/widgets/networking.jpg";
-import faImage from "@/../public/home-pg-assets/optimized/widgets/fun-activities.jpg";
+import faImage from "@/../public/home-pg-assets/optimized/widgets/community-building.jpg";
 import vnImage from "@/../public/home-pg-assets/optimized/widgets/volunteering.jpg";
 import heroPoster from "@/../public/home-pg-assets/optimized/hero-poster.jpg";
 
@@ -110,7 +110,7 @@ export default function Home() {
     {
       id: 2,
       title: "RU Shine",
-      desc: "Weekly alumni spotlight—network, learn, and connect.",
+      desc: "Alumni spotlight—network, learn, and connect.",
       href: "/ru-shine",
       image: geeseImage3,
       bg: "#88CDE3",
@@ -161,7 +161,7 @@ export default function Home() {
     {
       id: 2,
       eyebrow: "Culture",
-      title: "Fun Activities",
+      title: "Community Building",
       body: "Socials, trips, and community celebrations.",
       href: "/events",
       image: faImage,
@@ -186,7 +186,7 @@ export default function Home() {
       id: 5,
       eyebrow: "Professional",
       title: "Professionalism",
-      body: "Workshops, résumés, and recruiting prep.",
+      body: "Workshops, resumés, and recruiting preparation.",
       href: "/info/professionalism",
       image: prImage,
     },
@@ -382,7 +382,7 @@ export default function Home() {
         intervalSec={7}
         title="Our Mission"
         body="Recruit, retain, and graduate minority students majoring in engineering, math, and science."
-        note="You do not have to be Hispanic to join. Rutgers SHPE welcomes students from every background."
+        note="You do not have to be Hispanic to join, Rutgers SHPE welcomes students from every background!"
         cta={{ label: "Learn about Rutgers SHPE", href: "/about-us#mission" }}
       />
 
